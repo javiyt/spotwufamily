@@ -53,10 +53,17 @@ jobs:
           hugo-version: "0.164.0"
           extended: true
 
-      - name: Configure git identity
+      - name: Configure git identity and GPG signing
+        env:
+          CATALOG_GPG_KEY: ${{ secrets.CATALOG_GPG_KEY }}
         run: |
-          git config user.name "spotwufamily-catalog-sync[bot]"
-          git config user.email "spotwufamily-catalog-sync[bot]@users.noreply.github.com"
+          git config user.name "javiyt"
+          git config user.email "javiyt@users.noreply.github.com"
+          echo "${CATALOG_GPG_KEY}" > "${RUNNER_TEMP}/ci.gpg"
+          gpg --batch --import "${RUNNER_TEMP}/ci.gpg"
+          signing_key="$(gpg --list-secret-keys --with-colons | awk -F: '/^fpr/{print $10; exit}')"
+          git config user.signingkey "${signing_key}"
+          git config commit.gpgsign true
 
       - name: Download pinned catalog
         env:
