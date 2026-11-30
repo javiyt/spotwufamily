@@ -134,7 +134,7 @@ if [[ "$CURRENT_REPO" == "$REPO_NAME" ]]; then
   
   # Set secrets directly using --body
   echo "Setting CATALOG_SYNC_TOKEN..."
-  echo "$TOKEN" | gh secret set CATALOG_SYNC_TOKEN --body - 2>/dev/null && echo "  ✓ Added" || echo "  ⚠️  Failed"
+  printf '%s' "$TOKEN" | gh secret set CATALOG_SYNC_TOKEN 2>/dev/null && echo "  ✓ Added" || echo "  ⚠️  Failed"
   
   echo "Setting SPOTIFY_CLIENT_ID..."
   gh secret set SPOTIFY_CLIENT_ID --body "${SPOTIFY_CLIENT_ID_ENV}" 2>/dev/null && echo "  ✓ Added" || echo "  ⚠️  Failed"
