@@ -21,6 +21,9 @@ jobs:
       CATALOG_REVIEW_APP_ID: ${{ secrets.CATALOG_REVIEW_APP_ID }}
       CATALOG_REVIEW_APP_PRIVATE_KEY: ${{ secrets.CATALOG_REVIEW_APP_PRIVATE_KEY }}
     steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
       - name: Create review GitHub App token
         id: review-token
         if: ${{ env.CATALOG_REVIEW_APP_ID != '' && env.CATALOG_REVIEW_APP_PRIVATE_KEY != '' }}
