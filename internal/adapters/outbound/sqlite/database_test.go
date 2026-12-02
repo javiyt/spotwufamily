@@ -648,7 +648,7 @@ func requireAssociationActive(t *testing.T, database *sqliteadapter.Database, ta
 
 	var active int
 	err := database.DB().QueryRow(
-		"SELECT active FROM " + table + " WHERE configured_artist_slug = ? AND " + column + " = ?",
+		"SELECT active FROM "+table+" WHERE configured_artist_slug = ? AND "+column+" = ?",
 		slug, entityID,
 	).Scan(&active)
 	require.NoError(t, err)
