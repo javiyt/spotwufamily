@@ -1,16 +1,16 @@
 {
   "version": 1,
   "repository": "javiyt/spotwufamily",
-  "tag": "catalog-20261130T124821Z-1efaa02a",
-  "content_sha256": "aef6cb30b63c8aba6e0973b6c87fdeb9a0458967bd34a60e9156312e64b157f7",
+  "tag": "catalog-20261202T001116Z-574c17ef",
+  "content_sha256": "7238d0920d2e8d618206af55a0e14dd89d5b1fb08abf6e9a63c7489cc7df3853",
   "assets": {
     "catalog.db.gz": {
-      "sha256": "e0263645f836aa4100a2aebc3ae5d8fb690b85367375e306b9b255e2f9968cee",
-      "size": 27155776
+      "sha256": "0288262e69074981b809f3552cac8721c08c9e0b477379eddf3533fea052290d",
+      "size": 40849754
     },
     "catalog.snapshot.sql.gz": {
-      "sha256": "55af7602ac66dae66548d891e451b013233db25a3ee913bbc1b3c164bb33ce00",
-      "size": 10821132
+      "sha256": "1467b42259f6161cefb6de50e3d0c93f3323f57a6e338dea462d552b71e78d7e",
+      "size": 16239746
     }
   }
 }
