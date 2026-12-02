@@ -391,7 +391,10 @@ func (s SyncCatalog) syncArtist(ctx context.Context, runID int64, configuredArti
 			return SyncStats{}, fmt.Errorf("get Spotify artist %s: %w", spotifyID, err)
 		}
 
-		releases, err := s.fetcher.GetArtistAlbums(ctx, spotifyID, []string{"album", "single", "compilation", "appears_on"})
+		// Spotify does not list compilation albums on the artist page, so the
+		// compilation group is not requested: only discography (album, single)
+		// and appearances are synced.
+		releases, err := s.fetcher.GetArtistAlbums(ctx, spotifyID, []string{"album", "single", "appears_on"})
 		if err != nil {
 			return SyncStats{}, fmt.Errorf("get Spotify artist albums %s: %w", spotifyID, err)
 		}

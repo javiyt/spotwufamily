@@ -34,7 +34,7 @@ VALUES ('wu-tang-clan', 'Wu Tang Clan', 1);`)
 	require.NoError(t, err)
 	report, err := database.Verify(ctx, migrations)
 	require.NoError(t, err)
-	require.Equal(t, 7, report.Migrations)
+	require.Equal(t, 8, report.Migrations)
 	require.Contains(t, report.Checks, "integrity_check")
 	require.Contains(t, report.Checks, "foreign_key_check")
 
@@ -544,4 +544,113 @@ func requireRowCount(t *testing.T, database *sqliteadapter.Database, table strin
 
 func fixedTime() time.Time {
 	return time.Date(2026, 7, 28, 12, 0, 0, 0, time.UTC)
+}
+
+func TestRetireCompilationLinksMigration(t *testing.T) {
+	ctx := context.Background()
+	dbPath := filepath.Join(t.TempDir(), "catalog.db")
+	database := openMigratedDatabase(t, ctx, dbPath)
+	defer func() { require.NoError(t, database.Close()) }()
+
+	migrations, err := sqliteadapter.EmbeddedMigrations()
+	require.NoError(t, err)
+	var retireSQL string
+	for _, migration := range migrations {
+		if migration.Version == 8 {
+			retireSQL = migration.SQL
+		}
+	}
+	require.NotEmpty(t, retireSQL, "migration 8 must retire compilation links")
+
+	_, err = database.DB().ExecContext(ctx, `
+INSERT INTO configured_artists(slug, name, spotify_id, category, enabled, editorial_order)
+VALUES ('busta-rhymes', 'Busta Rhymes', '1YfEcTuGvBQ8xSD1f53UnK', 'collaborator', 1, 1);
+INSERT INTO albums(spotify_id, name, album_type, release_date)
+VALUES
+  ('al-comp', 'Girly girl energy', 'compilation', '2026-11-27'),
+  ('al-comp2', 'Top Hip-Hop 2022', 'compilation', '2022-12-31'),
+  ('al-album', 'Turning My Money Over', 'album', '2026-08-28');
+INSERT INTO artist_albums(configured_artist_slug, album_id)
+VALUES ('busta-rhymes', 'al-comp'), ('busta-rhymes', 'al-album');
+INSERT INTO tracks(spotify_id, name)
+VALUES
+  ('tr-only-comp', 'Track On Compilation'),
+  ('tr-shared', 'Shared Track'),
+  ('tr-album', 'Album Track');
+INSERT INTO album_tracks(album_id, track_id, disc_number, track_number)
+VALUES
+  ('al-comp', 'tr-only-comp', 1, 1),
+  ('al-comp2', 'tr-shared', 1, 1),
+  ('al-album', 'tr-shared', 1, 1),
+  ('al-album', 'tr-album', 1, 2);
+INSERT INTO artist_tracks(configured_artist_slug, track_id)
+VALUES ('busta-rhymes', 'tr-only-comp'), ('busta-rhymes', 'tr-shared'), ('busta-rhymes', 'tr-album');`)
+	require.NoError(t, err)
+
+	for _, statement := range strings.Split(retireSQL, ";") {
+		if strings.TrimSpace(statement) == "" {
+			continue
+		}
+		_, err = database.DB().ExecContext(ctx, statement)
+		require.NoError(t, err)
+	}
+
+	requireAssociationActive(t, database, "artist_albums", "album_id", "busta-rhymes", "al-comp", 0)
+	requireAssociationActive(t, database, "artist_albums", "album_id", "busta-rhymes", "al-album", 1)
+	requireAssociationActive(t, database, "artist_tracks", "track_id", "busta-rhymes", "tr-only-comp", 0)
+	requireAssociationActive(t, database, "artist_tracks", "track_id", "busta-rhymes", "tr-shared", 1)
+	requireAssociationActive(t, database, "artist_tracks", "track_id", "busta-rhymes", "tr-album", 1)
+}
+
+func TestExportCatalogExcludesCompilationAlbumsFromArtistAssociation(t *testing.T) {
+	ctx := context.Background()
+	dbPath := filepath.Join(t.TempDir(), "catalog.db")
+	database := openMigratedDatabase(t, ctx, dbPath)
+	defer func() { require.NoError(t, database.Close()) }()
+
+	_, err := database.DB().ExecContext(ctx, `
+INSERT INTO configured_artists(slug, name, spotify_id, category, enabled, editorial_order)
+VALUES ('busta-rhymes', 'Busta Rhymes', '1YfEcTuGvBQ8xSD1f53UnK', 'collaborator', 1, 1);
+INSERT INTO configured_artist_spotify_ids(artist_slug, spotify_id, position, primary_id)
+VALUES ('busta-rhymes', '1YfEcTuGvBQ8xSD1f53UnK', 0, 1);
+INSERT INTO artists(spotify_id, name)
+VALUES ('1YfEcTuGvBQ8xSD1f53UnK', 'Busta Rhymes');
+INSERT INTO albums(spotify_id, name, album_type, release_date)
+VALUES
+  ('al-comp', 'Girly girl energy', 'compilation', '2026-11-27'),
+  ('al-album', 'Turning My Money Over', 'album', '2026-08-28');
+INSERT INTO artist_albums(configured_artist_slug, album_id)
+VALUES ('busta-rhymes', 'al-comp'), ('busta-rhymes', 'al-album');
+INSERT INTO album_artists(album_id, artist_id, position)
+VALUES ('al-comp', '1YfEcTuGvBQ8xSD1f53UnK', 0);`)
+	require.NoError(t, err)
+
+	exported, err := database.LoadExportCatalog(ctx)
+	require.NoError(t, err)
+
+	require.Len(t, exported.Artists, 1)
+	require.Equal(t, 1, exported.Artists[0].ReleaseCount, "the compilation album does not count as a release")
+
+	related := map[string][]string{}
+	for _, album := range exported.Albums {
+		slugs := make([]string, 0, len(album.Related))
+		for _, group := range album.Related {
+			slugs = append(slugs, group.Slug)
+		}
+		related[album.SpotifyID] = slugs
+	}
+	require.Empty(t, related["al-comp"], "the compilation album has no related configured artists")
+	require.Equal(t, []string{"busta-rhymes"}, related["al-album"])
+}
+
+func requireAssociationActive(t *testing.T, database *sqliteadapter.Database, table, column, slug, entityID string, wantActive int) {
+	t.Helper()
+
+	var active int
+	err := database.DB().QueryRow(
+		"SELECT active FROM " + table + " WHERE configured_artist_slug = ? AND " + column + " = ?",
+		slug, entityID,
+	).Scan(&active)
+	require.NoError(t, err)
+	require.Equal(t, wantActive, active)
 }

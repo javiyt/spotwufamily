@@ -161,7 +161,7 @@ Live Spotify artist resolution uses MusicBrainz album evidence to discard Spotif
 
 ## Sync
 
-`sync` reads enabled artists from `data/artists.yaml`, fetches Spotify artist metadata, albums, singles, compilations, appearances and album tracks, then stores normalized rows in SQLite.
+`sync` reads enabled artists from `data/artists.yaml`, fetches Spotify artist metadata, albums, singles, appearances and album tracks (compilation albums are excluded because Spotify does not list them on the artist page), then stores normalized rows in SQLite.
 
 Current catalog entries are disabled until reviewed Spotify IDs are assigned, so this is expected:
 
