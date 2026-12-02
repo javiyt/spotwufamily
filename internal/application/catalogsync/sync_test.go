@@ -77,7 +77,7 @@ func TestSyncCatalogProcessesEnabledArtistsAndDeduplicates(t *testing.T) {
 	require.Equal(t, 1, report.Stats.TracksUpserted)
 	require.Len(t, repository.savedReleases, 1)
 	require.Len(t, repository.savedReleases[0].Tracks, 1)
-	require.Equal(t, []string{"album", "single", "compilation", "appears_on"}, fetcher.groups)
+	require.Equal(t, []string{"album", "single", "appears_on"}, fetcher.groups)
 	require.Equal(t, []string{"34EP7KEpOjXcM2TCat1ISk", "0H8YCcvC3MPLKnbDRasGiG"}, fetcher.artistIDs)
 }
 

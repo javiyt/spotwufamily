@@ -107,38 +107,61 @@ SELECT
     LIMIT 1
   ), ''),
   (
+    -- Spotify does not list compilation albums on the artist page, so they
+    -- do not count as releases of the artist.
     SELECT COUNT(DISTINCT album_id)
     FROM (
       SELECT aa.album_id
       FROM artist_albums aa
+      JOIN albums al ON al.spotify_id = aa.album_id AND al.album_type <> 'compilation'
       WHERE aa.configured_artist_slug = ca.slug AND aa.active = 1
       UNION
       SELECT aa2.album_id
       FROM album_artists aa2
       JOIN configured_artist_spotify_ids casi ON casi.spotify_id = aa2.artist_id
-      JOIN albums al ON al.spotify_id = aa2.album_id AND al.active = 1
+      JOIN albums al ON al.spotify_id = aa2.album_id AND al.active = 1 AND al.album_type <> 'compilation'
       WHERE casi.artist_slug = ca.slug
       UNION
       SELECT at2.album_id
       FROM album_tracks at2
       JOIN track_artists ta ON ta.track_id = at2.track_id
       JOIN configured_artist_spotify_ids casi ON casi.spotify_id = ta.artist_id
-      JOIN albums al ON al.spotify_id = at2.album_id AND al.active = 1
+      JOIN albums al ON al.spotify_id = at2.album_id AND al.active = 1 AND al.album_type <> 'compilation'
       WHERE casi.artist_slug = ca.slug
     )
   ),
   (
+    -- Tracks that appear only on compilation albums do not count as tracks
+    -- of the artist, mirroring the Spotify artist page.
     SELECT COUNT(DISTINCT track_id)
     FROM (
       SELECT at.track_id
       FROM artist_tracks at
       WHERE at.configured_artist_slug = ca.slug AND at.active = 1
+        AND at.track_id NOT IN (
+          SELECT atr.track_id FROM album_tracks atr
+          JOIN albums al ON al.spotify_id = atr.album_id
+          WHERE al.album_type = 'compilation'
+          EXCEPT
+          SELECT atr.track_id FROM album_tracks atr
+          JOIN albums al ON al.spotify_id = atr.album_id
+          WHERE al.album_type <> 'compilation'
+        )
       UNION
       SELECT ta.track_id
       FROM track_artists ta
       JOIN configured_artist_spotify_ids casi ON casi.spotify_id = ta.artist_id
       JOIN tracks t ON t.spotify_id = ta.track_id AND t.active = 1
       WHERE casi.artist_slug = ca.slug
+        AND ta.track_id NOT IN (
+          SELECT atr.track_id FROM album_tracks atr
+          JOIN albums al ON al.spotify_id = atr.album_id
+          WHERE al.album_type = 'compilation'
+          EXCEPT
+          SELECT atr.track_id FROM album_tracks atr
+          JOIN albums al ON al.spotify_id = atr.album_id
+          WHERE al.album_type <> 'compilation'
+        )
     )
   )
 FROM configured_artists ca
@@ -357,12 +380,15 @@ ORDER BY at.track_id, al.release_date, at.disc_number, at.track_number`)
 }
 
 func (d *Database) albumRelatedArtists(ctx context.Context) (map[string][]catalogexport.GroupCredit, error) {
+	// Spotify does not list compilation albums on the artist page, so the
+	// related artists of a compilation album do not point back to it.
 	rows, err := d.db.QueryContext(ctx, `
 SELECT DISTINCT album_id, slug, spotify_id, name, category, editorial_order
 FROM (
   SELECT aa.album_id, ca.slug, COALESCE(ca.spotify_id, '') AS spotify_id, ca.name, ca.category, COALESCE(ca.editorial_order, 999999) AS editorial_order
   FROM artist_albums aa
   JOIN configured_artists ca ON ca.slug = aa.configured_artist_slug
+  JOIN albums al ON al.spotify_id = aa.album_id AND al.album_type <> 'compilation'
   WHERE aa.active = 1 AND ca.active = 1
 
   UNION
@@ -371,8 +397,8 @@ FROM (
   FROM album_artists aa
   JOIN configured_artist_spotify_ids casi ON casi.spotify_id = aa.artist_id
   JOIN configured_artists ca ON ca.slug = casi.artist_slug
-  JOIN albums al ON al.spotify_id = aa.album_id
-  WHERE ca.active = 1 AND al.active = 1
+  JOIN albums al ON al.spotify_id = aa.album_id AND al.active = 1 AND al.album_type <> 'compilation'
+  WHERE ca.active = 1
 
   UNION
 
@@ -381,8 +407,8 @@ FROM (
   JOIN track_artists ta ON ta.track_id = at.track_id
   JOIN configured_artist_spotify_ids casi ON casi.spotify_id = ta.artist_id
   JOIN configured_artists ca ON ca.slug = casi.artist_slug
-  JOIN albums al ON al.spotify_id = at.album_id
-  WHERE ca.active = 1 AND al.active = 1
+  JOIN albums al ON al.spotify_id = at.album_id AND al.active = 1 AND al.album_type <> 'compilation'
+  WHERE ca.active = 1
 )
 ORDER BY album_id, editorial_order, name`)
 	if err != nil {

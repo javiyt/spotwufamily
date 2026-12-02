@@ -7,7 +7,7 @@ This is the acceptance checklist for the v2 rebuild.
 | 1 | `data/artists.yaml` is the editorial catalog source. | Done | `artists validate` |
 | 2 | Artists can carry stable Spotify IDs. | Done | `data/artists.yaml` validation |
 | 3 | Spotify sync follows pagination. | Done | Spotify client tests and sync fetcher |
-| 4 | Albums, singles, compilations and appearances are requested. | Done | `sync` include groups |
+| 4 | Albums, singles and appearances are requested; compilations are excluded because Spotify does not list them on the artist page. | Done | `sync` include groups |
 | 5 | Tracks and credited artists are collected. | Done | sync and SQLite tests |
 | 6 | Data is normalized in SQLite. | Done | migrations and repository tests |
 | 7 | Complete SQLite database is stored in Releases. | Done | `data/catalog.release.json` |

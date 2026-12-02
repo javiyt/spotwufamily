@@ -37,7 +37,7 @@ go run ./cmd/spotwufamily audit
 Expected result:
 
 - Spotify pagination completes.
-- Releases include albums, singles, compilations and appearances.
+- Releases include albums, singles and appearances (compilations are excluded).
 - Album tracks and credited artists are stored.
 - A second sync with unchanged Spotify data leaves generated artifacts unchanged.
 

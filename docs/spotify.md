@@ -24,7 +24,9 @@ Implemented endpoints:
 `sync` currently uses:
 
 - `GET /v1/artists/{id}`
-- `GET /v1/artists/{id}/albums?include_groups=album,single,compilation,appears_on`
+- `GET /v1/artists/{id}/albums?include_groups=album,single,appears_on`
+
+The `compilation` group is not requested: Spotify does not list compilation albums on the artist page, so the site does not associate them with the artist either.
 - `GET /v1/albums/{id}`
 - `GET /v1/albums/{id}/tracks`
 
