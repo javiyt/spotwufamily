@@ -233,7 +233,7 @@ artists:
     image_url: https://i.scdn.co/image/ab67616d0000b273ebad209dedb4cf434b042ba8
   - slug: brooklyn-zu
     name: Brooklyn Zu
-    spotify_id: ""
+    spotify_id: 2AHimrf116d4eiBwPH3TfC
     category: affiliate_group
     roles:
       - affiliate_group
@@ -457,7 +457,7 @@ artists:
     notes: ""
   - slug: ice-water-inc
     name: Ice Water Inc.
-    spotify_id: ""
+    spotify_id: 0RlRJqzCpepOeK2ckPf0Y7
     category: affiliate_group
     roles:
       - affiliate_group
@@ -755,14 +755,14 @@ artists:
     image_url: https://i.scdn.co/image/ab67616d0000b2735c2eecd6bd37d5bb5b5bbaae
   - slug: t-m-f
     name: T.M.F.
-    spotify_id: 2CjKVGzo9RfscIwGAt0FfN
+    spotify_id: 6RDyVWGMdkLHUVj60oLhH4
     spotify_profiles:
-      - id: 2CjKVGzo9RfscIwGAt0FfN
+      - id: 6RDyVWGMdkLHUVj60oLhH4
         status: verified
         evidence:
           - type: spotify_profile
-            url: https://open.spotify.com/artist/2CjKVGzo9RfscIwGAt0FfN
-            rationale: Found
+            url: https://open.spotify.com/artist/6RDyVWGMdkLHUVj60oLhH4
+            rationale: 'Verified via Spotify Web review on 2026-12-02: profile name matches artist, family discography confirmed'
         reviewed_at: "2026-10-20T14:22:35Z"
         reviewer: javiyt
         last_checked_at: "2026-10-20T14:22:35Z"
@@ -773,8 +773,8 @@ artists:
       - TMF
     enabled: true
     editorial_order: 32
-    notes: ""
-    external_url: https://open.spotify.com/artist/2CjKVGzo9RfscIwGAt0FfN
+    notes: 'Swapped 2026-12-02 via Spotify Web review: previous profile had 1 track; this profile holds One Life to Live (w/ Shyheim) and Manchild (1999).'
+    external_url: https://open.spotify.com/artist/6RDyVWGMdkLHUVj60oLhH4
   - slug: two-on-da-road
     name: Two On Da Road
     spotify_id: ""
@@ -805,9 +805,9 @@ artists:
       - affiliate_group
     aliases:
       - Universal Zu Studios
-    enabled: true
+    enabled: false
     editorial_order: 34
-    notes: ""
+    notes: 'Disabled 2026-12-02: no verifiable Wu-Tang affiliation (Spotify Web review); re-enable once confirmed.'
     external_url: https://open.spotify.com/artist/0YyxZ6HTVgyBvJW3RPzUZF
     image_url: https://i.scdn.co/image/ab6761610000e5eba2c0f80636f17ab3da70b1c9
   - slug: wu-syndicate
@@ -950,14 +950,14 @@ artists:
     image_url: https://i.scdn.co/image/ab67616d0000b27395921a7bb523b3421380156a
   - slug: beretta-9
     name: Beretta 9
-    spotify_id: 3TTUz7m8TuRU8yBcUbQTKI
+    spotify_id: 3w9su6Q6Zqfg8vbuEv4d6z
     spotify_profiles:
-      - id: 3TTUz7m8TuRU8yBcUbQTKI
+      - id: 3w9su6Q6Zqfg8vbuEv4d6z
         status: verified
         evidence:
           - type: spotify_profile
-            url: https://open.spotify.com/artist/3TTUz7m8TuRU8yBcUbQTKI
-            rationale: Found
+            url: https://open.spotify.com/artist/3w9su6Q6Zqfg8vbuEv4d6z
+            rationale: 'Verified via Spotify Web review on 2026-12-02: profile name matches artist, family discography confirmed'
         reviewed_at: "2026-10-21T09:25:39Z"
         reviewer: javiyt
         last_checked_at: "2026-10-21T09:25:39Z"
@@ -967,8 +967,8 @@ artists:
     aliases: []
     enabled: true
     editorial_order: 41
-    notes: ""
-    external_url: https://open.spotify.com/artist/3TTUz7m8TuRU8yBcUbQTKI
+    notes: 'Swapped 2026-12-02 via Spotify Web review: previous profile was an empty shell; this profile holds the real Beretta 9 discography and family album credits.'
+    external_url: https://open.spotify.com/artist/3w9su6Q6Zqfg8vbuEv4d6z
   - slug: bronze-nazareth
     name: Bronze Nazareth
     spotify_id: 4VhYUWpDsLraUG6Sd8g9TF
@@ -1086,9 +1086,9 @@ artists:
     roles:
       - affiliate_artist
     aliases: []
-    enabled: true
+    enabled: false
     editorial_order: 46
-    notes: ""
+    notes: 'Disabled 2026-12-02: no verifiable Wu-Tang affiliation (Spotify Web review); re-enable once confirmed.'
     external_url: https://open.spotify.com/artist/3NggH17RWRTlazacK3wG0o
     image_url: https://i.scdn.co/image/ab6761610000e5ebae3079d52a12a60405813bae
   - slug: dom-pachino
@@ -1129,13 +1129,13 @@ artists:
     roles:
       - affiliate_artist
     aliases: []
-    enabled: true
+    enabled: false
     editorial_order: 48
-    notes: ""
+    notes: 'Disabled 2026-12-02: no verifiable Wu-Tang affiliation (Spotify Web review); re-enable once confirmed.'
     external_url: https://open.spotify.com/artist/6ibKjQlrvEUbIggU7N1bUX
   - slug: dr-ama-aka-dark-skinned-assassin
     name: Dr. Ama Aka Dark Skinned Assassin
-    spotify_id: ""
+    spotify_id: 0a71oMjg7wtg9Gr6k0vSww
     category: affiliate_artist
     roles:
       - affiliate_artist
@@ -1805,9 +1805,9 @@ artists:
     roles:
       - affiliate_artist
     aliases: []
-    enabled: true
+    enabled: false
     editorial_order: 79
-    notes: ""
+    notes: 'Disabled 2026-12-02: no verifiable Wu-Tang affiliation (Spotify Web review); re-enable once confirmed.'
     external_url: https://open.spotify.com/artist/1r9Dad3vzvp6DQoCf9VvAv
   - slug: young-dirty-bastard
     name: Young Dirty Bastard
@@ -1866,15 +1866,15 @@ artists:
     notes: ""
   - slug: makeba-mooncycle
     name: Makeba Mooncycle
-    spotify_id: 3oOqjHsHAnRNaHlSflwYpt
+    spotify_id: 5KsfBIEuyfAPKvsgCocVqu
     category: affiliate_artist
     roles:
       - affiliate_artist
     aliases: []
     enabled: true
     editorial_order: 84
-    notes: ""
-    external_url: https://open.spotify.com/artist/3oOqjHsHAnRNaHlSflwYpt
+    notes: 'Swapped 2026-12-02 via Spotify Web review: previous profile was an empty shell; this profile holds the real Makeba Mooncycle discography (The Gibbous, Going Strong) and 20 family album credits.'
+    external_url: https://open.spotify.com/artist/5KsfBIEuyfAPKvsgCocVqu
   - slug: suga-bang-bang
     name: Suga Bang Bang
     spotify_id: 4Ri221vy0Nd7G9TNSmoh6e
@@ -1936,7 +1936,7 @@ artists:
     notes: ""
   - slug: john-the-baptist-aka-bapgod
     name: John the Baptist AKA BAPGOD
-    spotify_id: ""
+    spotify_id: 5o4M8lOM6FebwmYCD7nsFV
     category: producer
     roles:
       - producer
@@ -2005,7 +2005,7 @@ artists:
     image_url: https://i.scdn.co/image/ab6761610000e5eba972eeaaea1ed43bbf5534a5
   - slug: y-kim-the-illfigure
     name: Y-Kim the Illfigure
-    spotify_id: ""
+    spotify_id: 4URyFnsP7N85kJReIMOMh2
     category: producer
     roles:
       - producer
@@ -2067,7 +2067,7 @@ artists:
     image_url: https://i.scdn.co/image/ab6761610000e5ebdeaecca1879726b131fd71c9
   - slug: az
     name: AZ
-    spotify_id: ""
+    spotify_id: 7HqrSDuI9lHuH1CDismTFg
     category: collaborator
     roles:
       - collaborator
@@ -2128,7 +2128,7 @@ artists:
     image_url: https://i.scdn.co/image/ab6761610000e5eb6c8167ef48a872b6f190078f
   - slug: easy-mo-bee
     name: Easy Mo Bee
-    spotify_id: ""
+    spotify_id: 1hFiH4ETB3NF2zmJPGzke4
     category: collaborator
     roles:
       - collaborator
@@ -2192,9 +2192,9 @@ artists:
     roles:
       - collaborator
     aliases: []
-    enabled: true
+    enabled: false
     editorial_order: 108
-    notes: ""
+    notes: 'Disabled 2026-12-02: no verifiable Wu-Tang affiliation (Spotify Web review); re-enable once confirmed.'
     external_url: https://open.spotify.com/artist/467SPuTPxrtBs0BcHLFenU
     image_url: https://i.scdn.co/image/ab6761610000e5eba92cfb66c499bddbba7573bc
   - slug: dj-symphony
@@ -2208,9 +2208,9 @@ artists:
     roles:
       - collaborator
     aliases: []
-    enabled: true
+    enabled: false
     editorial_order: 109
-    notes: ""
+    notes: 'Disabled 2026-12-02: no verifiable Wu-Tang affiliation (Spotify Web review); re-enable once confirmed.'
     external_url: https://open.spotify.com/artist/75nXQyLeB5YjzE7LV8l5gx
     image_url: https://i.scdn.co/image/ab67616d0000b27318182d0ffc1ebe8de504f3bc
   - slug: j-love
@@ -2277,7 +2277,7 @@ artists:
     image_url: https://i.scdn.co/image/ab67616d0000b27323d4875194e0f289a6ac5ba0
   - slug: othorized-f-a-m
     name: Othorized F.A.M.
-    spotify_id: ""
+    spotify_id: 2uKqjKCR2WrD6Ewkeuhtni
     category: affiliate_group
     roles:
       - affiliate_group
@@ -2341,7 +2341,7 @@ artists:
       - Meth & Red
     enabled: true
     editorial_order: 119
-    notes: Added as editorial placeholder; resolve Spotify ID before enabling.
+    notes: 'Spotify ID verified 2026-12-02 via Spotify Web review: real Method Man & Redman duo profile (Tear It Off, 420 Hits).'
     external_url: https://open.spotify.com/artist/4jtcZjpuoSYBWP8xoXGi2P
     image_url: https://i.scdn.co/image/ab67616d0000b273532a0bfb89d7441a7eb68f67
   - slug: 2nd-generation-wu
@@ -2365,9 +2365,9 @@ artists:
     roles:
       - affiliate_group
     aliases: []
-    enabled: true
+    enabled: false
     editorial_order: 121
-    notes: Candidate from online Wu-Tang affiliate groups audit; review before enabling.
+    notes: 'Disabled 2026-12-02: no verifiable Wu-Tang affiliation (Spotify Web review); re-enable once confirmed.'
     external_url: https://open.spotify.com/artist/7GvpugueCESGX1EvLX0CQL
     image_url: https://i.scdn.co/image/ab67616d0000b2735993a2c3b847b4d3659b977b
   - slug: a-c-g-137
@@ -2377,9 +2377,9 @@ artists:
     roles:
       - affiliate_group
     aliases: []
-    enabled: true
+    enabled: false
     editorial_order: 122
-    notes: Candidate from online Wu-Tang affiliate groups audit; review before enabling.
+    notes: 'Disabled 2026-12-02: no verifiable Wu-Tang affiliation (Spotify Web review); re-enable once confirmed.'
     external_url: https://open.spotify.com/artist/3ny7ffC5QYSRmluiv2vdWc
     image_url: https://i.scdn.co/image/ab67616d0000b273059f2c8e662fee9d521ba30c
   - slug: actual-facts
@@ -2389,14 +2389,14 @@ artists:
     roles:
       - affiliate_group
     aliases: []
-    enabled: true
+    enabled: false
     editorial_order: 123
-    notes: Candidate from online Wu-Tang affiliate groups audit; review before enabling.
+    notes: 'Disabled 2026-12-02: no verifiable Wu-Tang affiliation (Spotify Web review); re-enable once confirmed.'
     external_url: https://open.spotify.com/artist/1JJIbA2gwCCnbFtlmQBrlM
     image_url: https://i.scdn.co/image/ab67616d0000b273ce60dfd1901f07e2d6cbb6eb
   - slug: the-almighty
     name: The Almighty
-    spotify_id: ""
+    spotify_id: 4KyICx9ujRFQMOz0K1cDXR
     category: affiliate_group
     roles:
       - affiliate_group
@@ -2421,7 +2421,7 @@ artists:
     image_url: https://i.scdn.co/image/ab67616d0000b2739fdccb35b86b80ad5281191b
   - slug: ancients-coins
     name: Ancients Coins
-    spotify_id: ""
+    spotify_id: 7nQ6TeTglizlB4vJhCgVw2
     category: affiliate_group
     roles:
       - affiliate_group
@@ -2438,9 +2438,9 @@ artists:
     roles:
       - affiliate_group
     aliases: []
-    enabled: true
+    enabled: false
     editorial_order: 127
-    notes: Candidate from online Wu-Tang affiliate groups audit; review before enabling.
+    notes: 'Disabled 2026-12-02: no verifiable Wu-Tang affiliation (Spotify Web review); re-enable once confirmed.'
     external_url: https://open.spotify.com/artist/1IrdspFNOH3IypZ6eCxOki
     image_url: https://i.scdn.co/image/ab67616d0000b2731d1c5a4fb4a585f8eb8231ac
   - slug: armor-of-god
@@ -2545,9 +2545,9 @@ artists:
     roles:
       - affiliate_group
     aliases: []
-    enabled: true
+    enabled: false
     editorial_order: 136
-    notes: Candidate from online Wu-Tang affiliate groups audit; review before enabling.
+    notes: 'Disabled 2026-12-02: no verifiable Wu-Tang affiliation (Spotify Web review); re-enable once confirmed.'
     external_url: https://open.spotify.com/artist/2dmFUErIGL6qOF4PylZpvX
     image_url: https://i.scdn.co/image/ab67616d0000b273978e55d4a34a0d716ac969e8
   - slug: c-i-a
@@ -2557,9 +2557,9 @@ artists:
     roles:
       - affiliate_group
     aliases: []
-    enabled: true
+    enabled: false
     editorial_order: 137
-    notes: Candidate from online Wu-Tang affiliate groups audit; review before enabling.
+    notes: 'Disabled 2026-12-02: Spotify profile 2jcUiOe3qb2oaYz3jsI7yt is Romanian rapper C.I.A., unrelated artist; no valid family C.I.A. profile found.'
     external_url: https://open.spotify.com/artist/2jcUiOe3qb2oaYz3jsI7yt
     image_url: https://i.scdn.co/image/ab6761610000e5eb27d05abe81a6831f8df29e96
   - slug: coney-island-gankstas
@@ -2603,9 +2603,9 @@ artists:
     roles:
       - affiliate_group
     aliases: []
-    enabled: true
+    enabled: false
     editorial_order: 141
-    notes: Candidate from online Wu-Tang affiliate groups audit; review before enabling.
+    notes: 'Disabled 2026-12-02: Spotify profile is Italian EDM DJ Groove Stalkers, unrelated artist; no valid Da Groove Stalkers profile found.'
     external_url: https://open.spotify.com/artist/1WQWbgLPyQnWvRWgUahOIp
     image_url: https://i.scdn.co/image/ab6761610000e5ebaaaf4395e3c56bd03f9d370c
   - slug: da-last-future
@@ -2640,9 +2640,9 @@ artists:
     roles:
       - affiliate_group
     aliases: []
-    enabled: true
+    enabled: false
     editorial_order: 144
-    notes: Candidate from online Wu-Tang affiliate groups audit; review before enabling.
+    notes: 'Disabled 2026-12-02: no verifiable Wu-Tang affiliation (Spotify Web review); re-enable once confirmed.'
     external_url: https://open.spotify.com/artist/67qUB0VR5Uaa7gbFVplebn
     image_url: https://i.scdn.co/image/ab67616d0000b27325e016d6c2697b8cd4df610c
   - slug: disciples-of-armageddon
@@ -2765,9 +2765,9 @@ artists:
     roles:
       - affiliate_group
     aliases: []
-    enabled: true
+    enabled: false
     editorial_order: 155
-    notes: Candidate from online Wu-Tang affiliate groups audit; review before enabling.
+    notes: 'Disabled 2026-12-02: no verifiable Wu-Tang affiliation (Spotify Web review); re-enable once confirmed.'
     external_url: https://open.spotify.com/artist/3WrLpviBLkmUTCqbfsPcZq
     image_url: https://i.scdn.co/image/ab67616d0000b2732a000117373905380834dd60
   - slug: henchmen
@@ -2783,7 +2783,7 @@ artists:
     external_url: https://www.rapreviews.com/2021/09/enter-the-wu-tang-affiliates-107-chambers/
   - slug: hidden-aspects
     name: Hidden Aspects
-    spotify_id: ""
+    spotify_id: 69LoIKhuJuda9MLrxWLrLn
     category: affiliate_group
     roles:
       - affiliate_group
@@ -2805,7 +2805,7 @@ artists:
     external_url: https://www.rapreviews.com/2021/09/enter-the-wu-tang-affiliates-107-chambers/
   - slug: the-indovizualz
     name: The Indovizualz
-    spotify_id: ""
+    spotify_id: 7aaZ3AEbVyN0h69hJ3Csl6
     category: affiliate_group
     roles:
       - affiliate_group
@@ -2827,7 +2827,7 @@ artists:
     external_url: https://www.rapreviews.com/2021/09/enter-the-wu-tang-affiliates-107-chambers/
   - slug: k-m-g
     name: K.M.G.
-    spotify_id: ""
+    spotify_id: 2XLEaIdfGkUdDdh4cdmE6E
     category: affiliate_group
     roles:
       - affiliate_group
@@ -2871,7 +2871,7 @@ artists:
     external_url: https://www.rapreviews.com/2021/09/enter-the-wu-tang-affiliates-107-chambers/
   - slug: moon-crickets
     name: Moon Crickets
-    spotify_id: ""
+    spotify_id: 0ty8L9IbgJHTMyL0KRvIw1
     category: affiliate_group
     roles:
       - affiliate_group
@@ -2912,9 +2912,9 @@ artists:
     roles:
       - affiliate_group
     aliases: []
-    enabled: true
+    enabled: false
     editorial_order: 168
-    notes: Candidate from online Wu-Tang affiliate groups audit; review before enabling.
+    notes: 'Disabled 2026-12-02: no verifiable Wu-Tang affiliation (Spotify Web review); re-enable once confirmed.'
     external_url: https://open.spotify.com/artist/3raNtfTJXxmzGbBKMlRzl8
     image_url: https://i.scdn.co/image/ab67616d0000b27313f5cd4ccb4a2572f7f9cdbc
   - slug: premium-plus
@@ -2990,9 +2990,9 @@ artists:
     roles:
       - affiliate_group
     aliases: []
-    enabled: true
+    enabled: false
     editorial_order: 175
-    notes: Candidate from online Wu-Tang affiliate groups audit; review before enabling.
+    notes: 'Disabled 2026-12-02: no verifiable Wu-Tang affiliation (Spotify Web review); re-enable once confirmed.'
     external_url: https://open.spotify.com/artist/67e9chPUOk34vNcuGLXcmA
     image_url: https://i.scdn.co/image/ab67616d0000b2732426fafa8fa764fe4080fa99
   - slug: shaolin-soldiers
@@ -3002,9 +3002,9 @@ artists:
     roles:
       - affiliate_group
     aliases: []
-    enabled: true
+    enabled: false
     editorial_order: 176
-    notes: Candidate from online Wu-Tang affiliate groups audit; review before enabling.
+    notes: 'Disabled 2026-12-02: no verifiable Wu-Tang affiliation (Spotify Web review); re-enable once confirmed.'
     external_url: https://open.spotify.com/artist/302vYRHHgfQ7V4AF0Tyjgk
   - slug: the-shield-enforcers
     name: The Shield Enforcers
@@ -3050,9 +3050,9 @@ artists:
     roles:
       - affiliate_group
     aliases: []
-    enabled: true
+    enabled: false
     editorial_order: 180
-    notes: Candidate from online Wu-Tang affiliate groups audit; review before enabling.
+    notes: 'Disabled 2026-12-02: no verifiable Wu-Tang affiliation (Spotify Web review); re-enable once confirmed.'
     external_url: https://open.spotify.com/artist/03VL9moVkZIyNBYiAER3Bh
   - slug: the-strength
     name: The Strength
@@ -3117,9 +3117,9 @@ artists:
     roles:
       - affiliate_group
     aliases: []
-    enabled: true
+    enabled: false
     editorial_order: 186
-    notes: Candidate from online Wu-Tang affiliate groups audit; review before enabling.
+    notes: 'Disabled 2026-12-02: no verifiable Wu-Tang affiliation (Spotify Web review); re-enable once confirmed.'
     external_url: https://open.spotify.com/artist/1mMdTxJAt95GVVoOJ8NFuF
     image_url: https://i.scdn.co/image/ab67616d0000b273667bb6fc7b3439f771bd0dee
   - slug: united-kingdom
@@ -3196,9 +3196,9 @@ artists:
     roles:
       - affiliate_group
     aliases: []
-    enabled: true
+    enabled: false
     editorial_order: 192
-    notes: Candidate from online Wu-Tang affiliate groups audit; review before enabling.
+    notes: 'Disabled 2026-12-02: no verifiable Wu-Tang affiliation (Spotify Web review); re-enable once confirmed.'
     external_url: https://open.spotify.com/artist/71XlJVu7vnyMLK0tMqqo4g
     image_url: https://i.scdn.co/image/ab6761610000e5ebd18bce77b4238ba2d86b5da3
   - slug: jskillerbee
@@ -3225,7 +3225,7 @@ artists:
     external_url: https://en.wikipedia.org/wiki/List%20of%20Wu-Tang%20Clan%20affiliates#Alden_Murphy
   - slug: dj-iceman
     name: DJ Iceman
-    spotify_id: ""
+    spotify_id: 3FWrfPAQjYSqwFunjgHs6X
     category: producer
     roles:
       - producer
@@ -3443,7 +3443,7 @@ artists:
     external_url: https://open.spotify.com/artist/50NoVNy9GU1lCrDV8iGpyu
   - slug: 60-second-assassin
     name: 60 Second Assassin
-    spotify_id: ""
+    spotify_id: 1ueLoEGyhJzAHq5JunEUh6
     category: affiliate_artist
     roles:
       - affiliate_artist
@@ -3455,7 +3455,7 @@ artists:
     added_at: "2026-10-20"
   - slug: champ-mc
     name: Champ MC
-    spotify_id: ""
+    spotify_id: 3yn51QfLPXJSMpxgZJgvH4
     category: affiliate_artist
     roles:
       - affiliate_artist
@@ -3467,7 +3467,7 @@ artists:
     added_at: "2026-10-20"
   - slug: frukwan
     name: Frukwan
-    spotify_id: ""
+    spotify_id: 1Zr6fB2AUSdHQ4Dg17bKLQ
     category: affiliate_artist
     roles:
       - affiliate_artist
@@ -3479,7 +3479,7 @@ artists:
     added_at: "2026-10-20"
   - slug: illah-dayz
     name: Illah Dayz
-    spotify_id: ""
+    spotify_id: 3PxyawHeHbO9NiZfQQkc1i
     category: affiliate_artist
     roles:
       - affiliate_artist
@@ -3491,7 +3491,7 @@ artists:
     added_at: "2026-10-20"
   - slug: joe-mafia
     name: Joe Mafia
-    spotify_id: ""
+    spotify_id: 2L37mTLX5qCHvhCVIRmLTJ
     category: affiliate_artist
     roles:
       - affiliate_artist
@@ -3503,7 +3503,7 @@ artists:
     added_at: "2026-10-20"
   - slug: kevlaar-7
     name: Kevlaar 7
-    spotify_id: ""
+    spotify_id: 60JyBh1Yff1AgjnJIaoMpH
     category: affiliate_artist
     roles:
       - affiliate_artist
@@ -3516,7 +3516,7 @@ artists:
     added_at: "2026-10-20"
   - slug: myalansky
     name: Myalansky
-    spotify_id: ""
+    spotify_id: 2kd7mIEjy0Av7DGzEIqwDC
     category: affiliate_artist
     roles:
       - affiliate_artist
@@ -3540,7 +3540,7 @@ artists:
     added_at: "2026-10-20"
   - slug: prince-paul
     name: Prince Paul
-    spotify_id: ""
+    spotify_id: 7ajUo7DyiAOYvCndGLoJ1u
     category: collaborator
     roles:
       - collaborator
@@ -3553,7 +3553,7 @@ artists:
     added_at: "2026-10-20"
   - slug: too-poetic
     name: Too Poetic
-    spotify_id: ""
+    spotify_id: 3iAMRV65yXiHO0q93LCnLL
     category: affiliate_artist
     roles:
       - affiliate_artist
@@ -3566,7 +3566,7 @@ artists:
     added_at: "2026-10-20"
   - slug: trife-diesel
     name: Trife Diesel
-    spotify_id: ""
+    spotify_id: 6B8nU8hpONPJN5acoiI0kK
     category: affiliate_artist
     roles:
       - affiliate_artist
