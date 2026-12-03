@@ -318,23 +318,32 @@ func adminRelease(cfg AdminConfig, paths AdminPaths, logger *slog.Logger) (maint
 	return releaser, actions
 }
 
-// stopJobs cancels every active job and waits up to bound for them to
-// finish. Work that cannot be cancelled (a started release publish) is not
-// waited for past the bound; the next start marks it interrupted.
+// stopJobs cancels every active job and waits up to bound for them to finish.
+// It waits on every job, not only the non-terminal ones: a job that has
+// already reached a terminal status can still be running its on-finish side
+// effects (the manager's on-finish hook writes the operation log), and a
+// consumer that only checks Status.Terminal would tear down while that write
+// is still in flight. manager.Wait blocks until each job's done channel
+// closes, which happens only after the on-finish hook completes; a fully
+// finished or recovered job's channel is already closed (or absent), so those
+// return immediately. Work that cannot be cancelled (a started release
+// publish) is not waited for past the bound; the next start marks it
+// interrupted.
 func (a *Admin) stopJobs(bound time.Duration) {
-	var active []string
-	for _, j := range a.manager.List() {
+	list := a.manager.List()
+	ids := make([]string, 0, len(list))
+	for _, j := range list {
+		ids = append(ids, j.ID)
 		if !j.Status.Terminal() {
-			active = append(active, j.ID)
 			_ = a.manager.Cancel(j.ID)
 		}
 	}
-	if len(active) == 0 {
+	if len(ids) == 0 {
 		return
 	}
 	done := make(chan struct{})
 	go func() {
-		for _, id := range active {
+		for _, id := range ids {
 			a.manager.Wait(id)
 		}
 		close(done)
