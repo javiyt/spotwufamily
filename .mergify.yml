@@ -9,13 +9,13 @@ queue_rules:
     update_method: rebase
     queue_conditions:
       - "author=javiyt"
-      - "status-success=*"
+      - "check-success=*"
       - "base=main"
       - "-conflict"
       - "-draft"
     merge_conditions:
       - "author=javiyt"
-      - "status-success=*"
+      - "check-success=*"
       - "base=main"
       - "-conflict"
       - "-draft"
@@ -24,7 +24,7 @@ pull_request_rules:
   - name: Queue javiyt's PRs after CI passes
     conditions:
       - "author=javiyt"
-      - "status-success=*"
+      - "check-success=*"
       - "base=main"
       - "-conflict"
       - "-draft"
